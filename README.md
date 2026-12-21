@@ -18,6 +18,15 @@ Every page keeps its old Wix URL, so links and Google results keep working.
 
 Contact details, social links, WhatsApp and Calendly links all live in `lib/site.ts`.
 
+## English and Spanish
+
+Every page exists in English (original URLs) and Spanish (same path under `/es`, e.g. `/es/services`).
+
+- Page text lives in `components/pages/*.tsx`, with an `en` and an `es` block side by side. Shared UI text (menu, footer, form, buttons) is in `lib/i18n.ts`.
+- The EN / ES switcher in the header keeps the visitor on the same page and remembers their choice in a `lang` cookie.
+- `proxy.ts` sends first-time visitors to Spanish when Vercel sees them in a Spanish-speaking country (Spain and Latin America) or their browser's first language is Spanish. Their own choice in the switcher always wins, and search engine bots are never redirected.
+- Each page has `hreflang` tags and both languages are in `sitemap.xml`, so Google shows the right version in each country.
+
 ## What replaced the Wix features
 
 | Wix feature | Replacement |

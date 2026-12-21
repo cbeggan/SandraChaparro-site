@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Questrial } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import JsonLd from "@/components/JsonLd";
@@ -20,6 +17,7 @@ const business = {
   telephone: site.phone,
   address: { "@type": "PostalAddress", streetAddress: "CNN Building, Dubai Media City", addressLocality: "Dubai", addressCountry: "AE" },
   areaServed: "Worldwide",
+  availableLanguage: ["English", "Spanish"],
   sameAs: [...site.social.map((s) => s.href), site.linkedinProfile],
   founder: { "@type": "Person", name: site.name, jobTitle: "Ecommerce and Digital Marketing Expert" },
 };
@@ -34,17 +32,13 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.png" },
   openGraph: { siteName: site.name, type: "website", images: ["/images/sandra-portrait.jpg"] },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: "./" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} ${questrial.variable}`}>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        {children}
         <JsonLd data={business} />
         <Analytics />
         <SpeedInsights />

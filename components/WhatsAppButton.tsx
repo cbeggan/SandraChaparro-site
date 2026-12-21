@@ -1,14 +1,15 @@
 import { site } from "@/lib/site";
 import TrackLink from "./TrackLink";
+import { ui, type Lang } from "@/lib/i18n";
 
 // Replaces the Wix Chat widget.
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ lang }: { lang: Lang }) {
   return (
     <TrackLink
       href={site.whatsapp}
       event="WhatsApp click"
       where="floating button"
-      label="Chat on WhatsApp"
+      label={ui[lang].whatsappLabel}
       className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105"
     >
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

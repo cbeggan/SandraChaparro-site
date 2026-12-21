@@ -4,9 +4,10 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
 import { site } from "@/lib/site";
+import { ui, type Lang } from "@/lib/i18n";
 
 // Inline Calendly booking, so visitors book without leaving the site.
-export default function CalendlyEmbed() {
+export default function CalendlyEmbed({ lang }: { lang: Lang }) {
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin === "https://calendly.com" && e.data?.event === "calendly.event_scheduled") {
@@ -25,7 +26,7 @@ export default function CalendlyEmbed() {
       />
       <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
       <p className="mt-3 text-center text-sm text-ink/60">
-        Calendar not loading? <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="text-teal-dark underline">Open it in Calendly</a>.
+        {ui[lang].calendlyFallback[0]} <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="text-teal-dark underline">{ui[lang].calendlyFallback[1]}</a>.
       </p>
     </>
   );

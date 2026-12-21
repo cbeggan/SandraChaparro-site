@@ -18,20 +18,3 @@ export const site = {
     { name: "X", href: "https://x.com/salichaparro" },
   ],
 };
-
-export const nav = [
-  { label: "Home", href: "/" },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "eCommerce Implementations", href: "/ecommerce-implementations" },
-      { label: "Online Advertising", href: "/online-advertising" },
-      { label: "Digital Strategy Consultancy", href: "/business-growth-strategy" },
-    ],
-  },
-  { label: "About Me", href: "/about-me" },
-  { label: "Contact", href: "/contact-us" },
-  { label: "FAQ", href: "/digitalmarketingconsultant" },
-  { label: "Free Discovery Call", href: "/free-discovery-call" },
-];

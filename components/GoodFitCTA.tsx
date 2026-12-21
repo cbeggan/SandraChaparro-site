@@ -1,13 +1,12 @@
 import Link from "next/link";
+import { href, ui, type Lang } from "@/lib/i18n";
 
-export default function GoodFitCTA() {
+export default function GoodFitCTA({ lang }: { lang: Lang }) {
   return (
     <section className="bg-mist py-16 text-center">
       <div className="container-x">
-        <p className="mx-auto max-w-2xl text-lg text-navy">
-          Does it sound like we’d be a good fit? I’d love to hear from you. Contact me and let’s get started.
-        </p>
-        <Link href="/free-discovery-call" className="btn-primary mt-8">Free Discovery Call</Link>
+        <p className="mx-auto max-w-2xl text-lg text-navy">{ui[lang].goodFit}</p>
+        <Link href={href(lang, "/free-discovery-call")} className="btn-primary mt-8">{ui[lang].discoveryCall}</Link>
       </div>
     </section>
   );

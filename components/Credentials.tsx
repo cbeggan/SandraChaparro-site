@@ -1,16 +1,11 @@
-// Proof band: the facts below all come from Sandra's own site copy.
-const stats = [
-  { value: "16+", label: "years in digital business consulting" },
-  { value: "Google · Microsoft", label: "corporate background" },
-  { value: "1:1", label: "personal work with every client" },
-  { value: "Dubai", label: "licensed by Dubai Media City" },
-];
+import { ui, type Lang } from "@/lib/i18n";
 
-export default function Credentials() {
+// Proof band: the facts below all come from Sandra's own site copy.
+export default function Credentials({ lang }: { lang: Lang }) {
   return (
-    <section aria-label="Experience" className="border-b border-mist bg-white">
+    <section aria-label={lang === "es" ? "Experiencia" : "Experience"} className="border-b border-mist bg-white">
       <dl className="container-x grid grid-cols-2 gap-y-8 py-10 text-center md:grid-cols-4">
-        {stats.map((s) => (
+        {ui[lang].credentials.map((s) => (
           <div key={s.label} className="px-3">
             <dt className="sr-only">{s.label}</dt>
             <dd className="font-display text-2xl font-semibold text-navy md:text-3xl">{s.value}</dd>
