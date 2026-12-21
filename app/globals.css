@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Colours and fonts taken from the original Wix theme. */
+@theme {
+  --color-navy: #003862;
+  --color-navy-dark: #002541;
+  --color-teal: #4fabbd;
+  --color-teal-dark: #317582;
+  --color-mist: #eaf5f7;
+  --color-ink: #191919;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-questrial), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink font-sans antialiased; }
+h1, h2, h3, h4 { @apply font-display text-navy; }
+
+@utility btn { @apply inline-block rounded-full px-7 py-3 text-sm font-semibold tracking-wide transition-colors disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-teal text-white hover:bg-teal-dark; }
+@utility btn-outline { @apply btn border-2 border-white text-white hover:bg-white hover:text-navy; }
+@utility btn-navy { @apply btn bg-navy text-white hover:bg-navy-dark; }
+@utility container-x { @apply mx-auto w-full max-w-6xl px-5; }
