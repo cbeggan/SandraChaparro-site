@@ -147,9 +147,9 @@ export default function Home({ lang }: { lang: Lang }) {
       </section>
 
       <section className="bg-mist py-20">
-        <div className="container-x grid items-center gap-12 md:grid-cols-[280px_1fr]">
-          <div className="relative mx-auto aspect-square w-64 overflow-hidden rounded-full shadow-lg">
-            <Image src="/images/sandra-portrait.jpg" alt="Sandra Chaparro" fill sizes="256px" className="object-cover" />
+        <div className="container-x grid items-center gap-10 md:grid-cols-[300px_1fr] lg:grid-cols-[380px_1fr] lg:gap-16">
+          <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-md shadow-lg md:max-w-none">
+            <Image src="/images/sandra-portrait.jpg" alt="Sandra Chaparro" fill sizes="(min-width:768px) 380px, 100vw" className="object-cover" />
           </div>
           <div>
             <h2 className="text-3xl md:text-4xl">{t.meH2}</h2>
