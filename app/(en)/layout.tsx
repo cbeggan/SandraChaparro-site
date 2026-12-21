@@ -1,5 +1,11 @@
-import SiteShell from "@/components/SiteShell";
+import RootHtml from "@/components/RootHtml";
+import { rootMetadata } from "@/lib/rootMeta";
 
-export default function EnglishLayout({ children }: { children: React.ReactNode }) {
-  return <SiteShell lang="en">{children}</SiteShell>;
+export const metadata = rootMetadata;
+
+// Regenerate pages daily so the years in the copy roll over on their own.
+export const revalidate = 86400;
+
+export default function EnglishRootLayout({ children }: { children: React.ReactNode }) {
+  return <RootHtml lang="en">{children}</RootHtml>;
 }

@@ -3,8 +3,8 @@ import { site } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 
 export const contactCopy = {
-  en: { title: "Contact me!", meta: "Contact", or: "Or email", call: "call", wa: "message me on WhatsApp" },
-  es: { title: "¡Contáctame!", meta: "Contacto", or: "O escríbeme a", call: "llámame al", wa: "escríbeme por WhatsApp" },
+  en: { title: "Contact Sandra Chaparro", meta: "Contact", or: "Or email", call: "call", wa: "message me on WhatsApp" },
+  es: { title: "Contacta con Sandra Chaparro", meta: "Contacto", or: "O escríbeme a", call: "llámame al", wa: "escríbeme por WhatsApp" },
 };
 
 export default function Contact({ lang }: { lang: Lang }) {

@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/i18n";
 
 export const faqCopy = {
   en: {
-    title: "FAQs", meta: "FAQ", tag: "General Info",
+    title: "Frequently Asked Questions", meta: "FAQ", tag: "General Info",
     faqs: [
       { q: "What is the Sandra Chaparro - Digital Strategy Consultant client onboarding process?", a: ["The first step starts with our Discovery Call, where we can both decide if we are a good fit to work together.", "During this call, I will get a general overview of the situation of your business and I will create a proposal for you, including my recommended approach and investment.", "Once we decide to work together we will have weekly synchronization meetings to review the progress and take corrective actions if needed."] },
       { q: "What other services does Sandra Chaparro - Digital Strategy Consultant provide?", a: ["I provide digital marketing, business strategy and sales techniques coaching on a 1:1 basis.", "If you need training for your marketing or sales team, I can create training classes 100% customized to your business needs."] },

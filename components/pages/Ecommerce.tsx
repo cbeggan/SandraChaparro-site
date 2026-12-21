@@ -1,6 +1,8 @@
 import PageHero from "@/components/PageHero";
 import FeatureGrid from "@/components/FeatureGrid";
 import GoodFitCTA from "@/components/GoodFitCTA";
+import ServiceSchema from "@/components/ServiceSchema";
+import { prices } from "@/lib/pricing";
 import type { Lang } from "@/lib/i18n";
 
 const imgs = [
@@ -12,7 +14,7 @@ const imgs = [
 
 export const ecommerceCopy = {
   en: {
-    title: "eCommerce Implementations",
+    title: "eCommerce Implementations: Shopify, Wix, BigCommerce & WordPress",
     sub: "Boost your brand identity and don’t let potential customers pass you by.",
     lead: "I will advise you on the best eCommerce platform for your business. I’ll help you get your brand exactly where it needs to be — ahead of the rest.",
     items: [
@@ -23,7 +25,7 @@ export const ecommerceCopy = {
     ],
   },
   es: {
-    title: "Implementación de eCommerce",
+    title: "Implementación de eCommerce: Shopify, Wix, BigCommerce y WordPress",
     sub: "Refuerza la identidad de tu marca y no dejes escapar a clientes potenciales.",
     lead: "Te asesoro sobre la mejor plataforma de eCommerce para tu negocio y te ayudo a llevar tu marca exactamente donde debe estar: por delante del resto.",
     items: [
@@ -39,6 +41,7 @@ export default function Ecommerce({ lang }: { lang: Lang }) {
   const t = ecommerceCopy[lang];
   return (
     <>
+      <ServiceSchema page="ecommerce" lang={lang} price={prices.ecommerce} />
       <PageHero title={t.title} subtitle={t.sub} image="/images/service-ecommerce.jpg" alt={t.title} />
       <section className="py-20">
         <div className="container-x">

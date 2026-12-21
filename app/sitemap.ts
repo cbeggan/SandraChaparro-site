@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { PAGES, LANGS, href } from "@/lib/i18n";
+import { pages, pageKeys } from "@/lib/pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.flatMap((p) =>
-    LANGS.map((lang) => ({
-      url: `${site.url}${href(lang, p)}`,
-      alternates: { languages: { en: `${site.url}${href("en", p)}`, es: `${site.url}${href("es", p)}` } },
+  return pageKeys.flatMap((k) =>
+    (["en", "es"] as const).map((lang) => ({
+      url: `${site.url}${pages[k][lang].path}`,
+      changeFrequency: "monthly" as const,
+      priority: k === "home" ? 1 : k === "privacy" ? 0.2 : 0.7,
+      alternates: { languages: { en: `${site.url}${pages[k].en.path}`, es: `${site.url}${pages[k].es.path}` } },
     })),
   );
 }

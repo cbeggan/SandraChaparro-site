@@ -4,31 +4,37 @@ import { site } from "./site";
 export type Lang = "en" | "es";
 export const LANGS: Lang[] = ["en", "es"];
 
-// English pages keep the original Wix URLs; Spanish pages live under /es.
-export function href(lang: Lang, path: string) {
-  if (lang === "en") return path;
-  return path === "/" ? "/es" : `/es${path}`;
+import { pages, pageForPath, pageKeys, type PageKey } from "./pages";
+
+// Takes a page's English path (the original Wix URL) and returns its URL in `lang`.
+export function href(lang: Lang, enPath: string) {
+  if (lang === "en") return enPath;
+  const key = pageKeys.find((k) => pages[k].en.path === enPath);
+  return key ? pages[key].es.path : enPath === "/" ? "/es" : `/es${enPath}`;
 }
 
+// Returns the English path for any page URL, so the switcher can jump between languages.
 export function stripLang(pathname: string) {
-  if (pathname === "/es") return "/";
-  return pathname.startsWith("/es/") ? pathname.slice(3) : pathname;
+  const found = pageForPath(pathname);
+  return found ? pages[found.key].en.path : "/";
 }
 
-export const PAGES = [
-  "/", "/services", "/ecommerce-implementations", "/online-advertising", "/business-growth-strategy",
-  "/about-me", "/contact-us", "/digitalmarketingconsultant", "/free-discovery-call", "/privacypolicy",
-];
+export const PAGES = pageKeys.map((k) => pages[k].en.path);
 
-export function pageMeta(lang: Lang, path: string, title: string | null, description?: string): Metadata {
+export function pageMeta(key: PageKey, lang: Lang): Metadata {
+  const p = pages[key][lang];
+  const url = (l: Lang) => pages[key][l].path;
+  const og = `/og?page=${key}&lang=${lang}`;
   return {
-    ...(title ? { title } : {}),
-    ...(description ? { description } : {}),
-    alternates: {
-      canonical: href(lang, path),
-      languages: { en: href("en", path), es: href("es", path), "x-default": href("en", path) },
+    title: key === "home" || key === "about" || key === "contact" ? { absolute: p.title } : p.title,
+    description: p.description,
+    alternates: { canonical: url(lang), languages: { en: url("en"), es: url("es"), "x-default": url("en") } },
+    openGraph: {
+      title: p.title, description: p.description, url: url(lang), siteName: site.name, type: "website",
+      locale: lang === "es" ? "es_ES" : "en_US", alternateLocale: lang === "es" ? "en_US" : "es_ES",
+      images: [{ url: og, width: 1200, height: 630, alt: p.title }],
     },
-    openGraph: { locale: lang === "es" ? "es_ES" : "en_US", siteName: site.name, type: "website", images: ["/images/sandra-portrait.jpg"] },
+    twitter: { card: "summary_large_image", title: p.title, description: p.description, images: [og] },
   };
 }
 
@@ -43,6 +49,9 @@ export const ui = {
         { label: "eCommerce Implementations", path: "/ecommerce-implementations" },
         { label: "Online Advertising", path: "/online-advertising" },
         { label: "Digital Strategy Consultancy", path: "/business-growth-strategy" },
+        { label: "Business Coaching", path: "/coaching" },
+        { label: "Digital Marketing Training", path: "/training" },
+        { label: "Neuromarketing", path: "/neuromarketing" },
       ] },
       { label: "About Me", path: "/about-me" },
       { label: "Contact", path: "/contact-us" },
@@ -73,6 +82,9 @@ export const ui = {
         { label: "Implementación de eCommerce", path: "/ecommerce-implementations" },
         { label: "Publicidad Online", path: "/online-advertising" },
         { label: "Consultoría de Estrategia Digital", path: "/business-growth-strategy" },
+        { label: "Coaching empresarial", path: "/coaching" },
+        { label: "Formación en marketing digital", path: "/training" },
+        { label: "Neuromarketing", path: "/neuromarketing" },
       ] },
       { label: "Sobre mí", path: "/about-me" },
       { label: "Contacto", path: "/contact-us" },

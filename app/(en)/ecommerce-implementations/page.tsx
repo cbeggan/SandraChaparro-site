@@ -1,8 +1,14 @@
-import Ecommerce, { ecommerceCopy } from "@/components/pages/Ecommerce";
+import Ecommerce from "@/components/pages/Ecommerce";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/i18n";
 
-export const metadata = pageMeta("en", "/ecommerce-implementations", ecommerceCopy.en.title);
+export const metadata = pageMeta("ecommerce", "en");
 
 export default function Page() {
-  return <Ecommerce lang="en" />;
+  return (
+    <>
+      <Breadcrumbs page="ecommerce" lang="en" />
+      <Ecommerce lang="en" />
+    </>
+  );
 }

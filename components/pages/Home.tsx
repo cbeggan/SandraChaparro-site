@@ -7,22 +7,21 @@ import Credentials from "@/components/Credentials";
 import { site } from "@/lib/site";
 import { href, type Lang } from "@/lib/i18n";
 import { targetYear } from "@/lib/years";
-
-// The UAE dirham is pegged to the US dollar.
-const AED_PER_USD = 3.6725;
+import { prices } from "@/lib/pricing";
+import PriceTag from "@/components/PriceTag";
 
 const services = [
-  { usd: 899, path: "/ecommerce-implementations", image: "/images/service-ecommerce.jpg" },
-  { usd: 399, path: "/online-advertising", image: "/images/service-online-ads.jpg" },
-  { usd: 399, path: "/business-growth-strategy", image: "/images/service-consultancy.jpg" },
-  { usd: 99, path: "/free-discovery-call", image: "/images/service-coaching.jpg" },
-  { usd: 499, path: "/free-discovery-call", image: "/images/service-training.jpg" },
-  { usd: 499, path: "/free-discovery-call", image: "/images/service-neuromarketing.jpg" },
+  { price: prices.ecommerce, path: "/ecommerce-implementations", image: "/images/service-ecommerce.jpg" },
+  { price: prices.ads, path: "/online-advertising", image: "/images/service-online-ads.jpg" },
+  { price: prices.consultancy, path: "/business-growth-strategy", image: "/images/service-consultancy.jpg" },
+  { price: prices.coaching, path: "/coaching", image: "/images/service-coaching.jpg" },
+  { price: prices.training, path: "/training", image: "/images/service-training.jpg" },
+  { price: prices.neuromarketing, path: "/neuromarketing", image: "/images/service-neuromarketing.jpg" },
 ];
 
 const copy = {
   en: {
-    eyebrow: "Ex-Google & Microsoft · eCommerce & Digital Marketing",
+    eyebrow: "Ecommerce & Digital Marketing Consultant in Dubai · Ex-Google & Microsoft",
     h1: "Are you struggling to sell your products online?",
     sub: "I will help you to stand out from your competitors, grow your business and get the return on investment you deserve!",
     cta: "Book a Free Consultation",
@@ -55,7 +54,7 @@ const copy = {
     connect: "Get in touch to learn more about how I can drive your online business forward. With a complete set of services, I know how to help you and your business grow and flourish. All you’ve got to do is get in touch with me, through social media or by sending me a quick message here!",
   },
   es: {
-    eyebrow: "Ex-Google y Microsoft · eCommerce y Marketing Digital",
+    eyebrow: "Consultora de eCommerce y Marketing Digital en Dubái · Ex-Google y Microsoft",
     h1: "¿Te cuesta vender tus productos online?",
     sub: "Te ayudo a destacar frente a tu competencia, hacer crecer tu negocio y obtener el retorno de inversión que mereces.",
     cta: "Agenda una consulta gratis",
@@ -98,8 +97,8 @@ export default function Home({ lang }: { lang: Lang }) {
         <Image src="/images/hero-business-owner.jpg" alt={t.heroAlt} fill priority sizes="100vw" className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10 bg-navy/80 md:bg-transparent md:bg-gradient-to-r md:from-navy/95 md:via-navy/80 md:to-navy/20" />
         <div className="container-x py-24 text-white text-shadow-hero md:py-36">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#9fe0ec]">{t.eyebrow}</p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-tight text-white md:text-6xl">{t.h1}</h1>
+          <h1 className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-[#9fe0ec]">{t.eyebrow}</h1>
+          <p className="mt-4 max-w-2xl font-display text-4xl font-semibold leading-tight text-white md:text-6xl">{t.h1}</p>
           <p className="mt-6 max-w-xl text-lg md:text-xl">{t.sub}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <TrackLink href={h("/free-discovery-call")} event="Book call click" where="hero" className="btn-primary">{t.cta}</TrackLink>
@@ -135,8 +134,7 @@ export default function Home({ lang }: { lang: Lang }) {
                     <p className="text-sm font-semibold text-teal-dark">{c.sub}</p>
                     <p className="mt-3 flex-1 text-sm text-ink/80">{c.text}</p>
                     <p className="mt-4 text-sm text-ink/60">{t.from}</p>
-                    <p className="text-2xl font-semibold text-navy">US${s.usd.toLocaleString("en-US")}</p>
-                    <p className="text-sm text-ink/60">AED {Math.round(s.usd * AED_PER_USD).toLocaleString("en-US")}</p>
+                    <PriceTag price={s.price} lang={lang} />
                     <Link href={h(s.path)} className="btn-primary mt-5 self-start">{t.learnMore}</Link>
                   </div>
                 </article>

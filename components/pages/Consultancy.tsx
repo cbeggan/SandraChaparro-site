@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import GoodFitCTA from "@/components/GoodFitCTA";
+import ServiceSchema from "@/components/ServiceSchema";
+import { prices } from "@/lib/pricing";
 import { href, ui, type Lang } from "@/lib/i18n";
 
 export const consultancyCopy = {
   en: {
-    title: "Consultancy",
+    title: "Digital Strategy Consultancy",
     tag: "We Do It Right",
     alt: "Business consultant",
     body: [
@@ -15,7 +17,7 @@ export const consultancyCopy = {
     ],
   },
   es: {
-    title: "Consultoría",
+    title: "Consultoría de Estrategia Digital",
     tag: "Lo hacemos bien",
     alt: "Consultora de negocios",
     body: [
@@ -30,6 +32,7 @@ export default function Consultancy({ lang }: { lang: Lang }) {
   const t = consultancyCopy[lang];
   return (
     <>
+      <ServiceSchema page="consultancy" lang={lang} price={prices.consultancy} />
       <section className="py-20">
         <div className="container-x grid items-center gap-12 md:grid-cols-2">
           <div className="relative aspect-[3/2] overflow-hidden rounded-lg shadow-md">

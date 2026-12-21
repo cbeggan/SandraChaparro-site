@@ -5,6 +5,7 @@ import type { Lang } from "@/lib/i18n";
 export const aboutCopy = {
   en: {
     title: "About Me",
+    h1: "About Sandra Chaparro",
     tag: "I Deliver Growth",
     alt: "Sandra Chaparro - Marketing Consultant Dubai",
     more: "Learn more about me",
@@ -17,6 +18,7 @@ export const aboutCopy = {
   },
   es: {
     title: "Sobre mí",
+    h1: "Sobre Sandra Chaparro",
     tag: "Hago crecer negocios",
     alt: "Sandra Chaparro - Consultora de marketing en Dubái",
     more: "Conoce más sobre mí",
@@ -38,7 +40,7 @@ export default function About({ lang }: { lang: Lang }) {
           <Image src="/images/sandra-about.jpg" alt={t.alt} fill priority sizes="(min-width:768px) 40vw, 100vw" className="object-cover" style={{ objectPosition: "41% 57%" }} />
         </div>
         <div>
-          <h1 className="text-4xl md:text-5xl">Sandra Chaparro</h1>
+          <h1 className="text-4xl md:text-5xl">{t.h1}</h1>
           <p className="mt-2 text-xl font-semibold text-teal-dark">{t.tag}</p>
           <div className="mt-6 space-y-5 text-lg text-ink/85">{t.body.map((p) => <p key={p}>{p}</p>)}</div>
           <a href={site.linkedinProfile} target="_blank" rel="noopener noreferrer" className="btn-navy mt-8">{t.more}</a>

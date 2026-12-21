@@ -1,8 +1,14 @@
-import Contact, { contactCopy } from "@/components/pages/Contact";
+import Contact from "@/components/pages/Contact";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/i18n";
 
-export const metadata = pageMeta("en", "/contact-us", contactCopy.en.meta);
+export const metadata = pageMeta("contact", "en");
 
 export default function Page() {
-  return <Contact lang="en" />;
+  return (
+    <>
+      <Breadcrumbs page="contact" lang="en" />
+      <Contact lang="en" />
+    </>
+  );
 }

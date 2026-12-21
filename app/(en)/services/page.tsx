@@ -1,8 +1,14 @@
-import Services, { servicesCopy } from "@/components/pages/Services";
+import Services from "@/components/pages/Services";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/i18n";
 
-export const metadata = pageMeta("en", "/services", servicesCopy.en.title);
+export const metadata = pageMeta("services", "en");
 
 export default function Page() {
-  return <Services lang="en" />;
+  return (
+    <>
+      <Breadcrumbs page="services" lang="en" />
+      <Services lang="en" />
+    </>
+  );
 }

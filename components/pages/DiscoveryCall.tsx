@@ -4,7 +4,7 @@ import type { Lang } from "@/lib/i18n";
 
 export const discoveryCopy = {
   en: {
-    title: "Free Discovery Call",
+    title: "Book a Free Discovery Call",
     tag: "Here is where we will start the route of your business success!",
     body: [
       "I personally take care of your eCommerce set-up, online advertising and strategic needs so you can focus on running your business at its full potential. I am driven by technology as much as coaching and mentoring to ensure I fulfill my key mission of helping my clients achieve their successful future.",
@@ -17,7 +17,7 @@ export const discoveryCopy = {
     alt: "Working at a cafe",
   },
   es: {
-    title: "Llamada de descubrimiento gratis",
+    title: "Agenda tu llamada de descubrimiento gratis",
     tag: "¡Aquí empieza el camino hacia el éxito de tu negocio!",
     body: [
       "Me encargo personalmente de la puesta en marcha de tu eCommerce, tu publicidad online y tus necesidades estratégicas, para que tú puedas centrarte en sacar el máximo partido a tu negocio. Me mueve la tecnología tanto como el coaching y la mentoría, para cumplir mi misión principal: ayudar a mis clientes a construir un futuro de éxito.",

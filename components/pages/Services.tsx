@@ -10,7 +10,7 @@ const items = [
 
 export const servicesCopy = {
   en: {
-    title: "Services",
+    title: "Ecommerce & Digital Marketing Services",
     more: "Find Out More",
     items: [
       { title: "Ecommerce Implementation", tag: "Results You’ll Love", text: "Boost your brand identity and don’t let potential customers pass you by with my outstanding ecommerce implementation service. We will work together to merge our creative visions and to come up with the right value proposition for your products.", alt: "Online shopping" },
@@ -19,7 +19,7 @@ export const servicesCopy = {
     ],
   },
   es: {
-    title: "Servicios",
+    title: "Servicios de eCommerce y Marketing Digital",
     more: "Más información",
     items: [
       { title: "Implementación de eCommerce", tag: "Resultados que te encantarán", text: "Refuerza la identidad de tu marca y no dejes escapar a clientes potenciales con mi servicio de implementación de eCommerce. Trabajaremos juntos para unir nuestras visiones creativas y definir la propuesta de valor adecuada para tus productos.", alt: "Compras online" },

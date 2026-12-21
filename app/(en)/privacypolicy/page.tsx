@@ -1,8 +1,14 @@
-import Privacy, { privacyCopy } from "@/components/pages/Privacy";
+import Privacy from "@/components/pages/Privacy";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/i18n";
 
-export const metadata = pageMeta("en", "/privacypolicy", privacyCopy.en.title);
+export const metadata = pageMeta("privacy", "en");
 
 export default function Page() {
-  return <Privacy lang="en" />;
+  return (
+    <>
+      <Breadcrumbs page="privacy" lang="en" />
+      <Privacy lang="en" />
+    </>
+  );
 }

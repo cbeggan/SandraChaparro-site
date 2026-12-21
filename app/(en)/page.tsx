@@ -1,8 +1,14 @@
 import Home from "@/components/pages/Home";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/i18n";
 
-export const metadata = pageMeta("en", "/", null);
+export const metadata = pageMeta("home", "en");
 
 export default function Page() {
-  return <Home lang="en" />;
+  return (
+    <>
+      <Breadcrumbs page="home" lang="en" />
+      <Home lang="en" />
+    </>
+  );
 }

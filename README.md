@@ -1,26 +1,15 @@
 # sandrachaparro.com
 
 Sandra Chaparro's bio site, moved from Wix to a small Next.js + Tailwind site hosted on Vercel.
-Every page keeps its old Wix URL, so links and Google results keep working.
+Every English page keeps its old Wix URL, so links and Google results keep working.
 
-| Page | URL |
-| --- | --- |
-| Home | `/` |
-| Services | `/services` |
-| eCommerce Implementations | `/ecommerce-implementations` |
-| Online Advertising | `/online-advertising` |
-| Digital Strategy Consultancy | `/business-growth-strategy` |
-| About Me | `/about-me` |
-| Contact | `/contact-us` |
-| FAQ | `/digitalmarketingconsultant` |
-| Free Discovery Call | `/free-discovery-call` |
-| Privacy Policy | `/privacypolicy` |
+All pages, their English and Spanish URLs, Google titles and descriptions are listed in `lib/pages.ts`.
 
 Contact details, social links, WhatsApp and Calendly links all live in `lib/site.ts`.
 
 ## English and Spanish
 
-Every page exists in English (original URLs) and Spanish (same path under `/es`, e.g. `/es/services`).
+Every page exists in English (original URLs) and Spanish under `/es` with Spanish slugs (e.g. `/es/servicios`). Old `/es/services`-style links redirect.
 
 - Page text lives in `components/pages/*.tsx`, with an `en` and an `es` block side by side. Shared UI text (menu, footer, form, buttons) is in `lib/i18n.ts`.
 - The EN / ES switcher in the header keeps the visitor on the same page and remembers their choice in a `lang` cookie.
@@ -36,6 +25,23 @@ Every page exists in English (original URLs) and Spanish (same path under `/es`,
 | Instagram feed widget | Instagram link in the social icons |
 | Booking | Calendly, now embedded on the Free Discovery Call page |
 | Shop / payments | None on the site |
+
+## Prices by country
+
+Prices are in `lib/pricing.ts`. `proxy.ts` puts the visitor's country (from Vercel) in a `cc` cookie, and `components/PriceTag.tsx` shows:
+
+- Europe: euros only (the euro prices are set by hand in `lib/pricing.ts`)
+- UAE: AED, with US dollars underneath
+- Everywhere else, including Latin America: US dollars
+
+Pages are pre-rendered in US dollars and switch currency as soon as they load.
+
+## SEO
+
+- Titles, descriptions, canonical and hreflang tags come from `lib/pages.ts`.
+- Link-preview images are generated per page and language at `/og?page=<key>&lang=<en|es>`.
+- Structured data: business and founder on every page, Service with prices on service pages, BreadcrumbList on every inner page, FAQPage on the FAQ.
+- Search Console: easiest is a **Domain property** verified with a TXT record at your DNS host (Register365). Alternatively use the HTML-tag method and put the code in the `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` environment variable in Vercel, then redeploy. Submit `https://www.sandrachaparro.com/sitemap.xml`.
 
 ## Analytics
 

@@ -1,8 +1,14 @@
-import DiscoveryCall, { discoveryCopy } from "@/components/pages/DiscoveryCall";
+import DiscoveryCall from "@/components/pages/DiscoveryCall";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/i18n";
 
-export const metadata = pageMeta("en", "/free-discovery-call", discoveryCopy.en.title);
+export const metadata = pageMeta("discovery", "en");
 
 export default function Page() {
-  return <DiscoveryCall lang="en" />;
+  return (
+    <>
+      <Breadcrumbs page="discovery" lang="en" />
+      <DiscoveryCall lang="en" />
+    </>
+  );
 }
