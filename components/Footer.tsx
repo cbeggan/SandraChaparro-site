@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { href, ui, type Lang } from "@/lib/i18n";
 import SocialLinks from "./SocialLinks";
+import { currentYear } from "@/lib/years";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const t = ui[lang].footer;
@@ -31,7 +32,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         </div>
       </div>
       <p className="border-t border-white/10 py-5 text-center text-xs text-white/60">
-        ©{new Date().getFullYear()} Sandra Chaparro · {t.role} · Dubai, UAE
+        ©{currentYear()} Sandra Chaparro · {t.role} · Dubai, UAE
       </p>
     </footer>
   );

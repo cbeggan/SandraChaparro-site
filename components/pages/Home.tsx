@@ -6,6 +6,7 @@ import TrackLink from "@/components/TrackLink";
 import Credentials from "@/components/Credentials";
 import { site } from "@/lib/site";
 import { href, type Lang } from "@/lib/i18n";
+import { targetYear } from "@/lib/years";
 
 // The UAE dirham is pegged to the US dollar.
 const AED_PER_USD = 3.6725;
@@ -111,7 +112,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
       <section className="bg-mist py-20">
         <div className="container-x text-center">
-          <h2 className="text-3xl md:text-4xl">{t.takeOff} {new Date().getFullYear()}</h2>
+          <h2 className="text-3xl md:text-4xl">{t.takeOff} {targetYear()}</h2>
           <div className="mx-auto mt-8 max-w-3xl space-y-5 text-lg text-ink/85">
             {t.intro.map((p) => <p key={p}>{p}</p>)}
           </div>

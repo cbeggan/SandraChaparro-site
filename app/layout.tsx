@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Regenerate pages daily so the years in the copy roll over on their own.
+export const revalidate = 86400;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} ${questrial.variable}`}>
