@@ -15,9 +15,9 @@ export default function Consultancy() {
           </div>
           <div>
             <h1 className="text-4xl md:text-5xl">Consultancy</h1>
-            <p className="mt-2 text-lg font-semibold text-teal">We Do It Right</p>
+            <p className="mt-2 text-lg font-semibold text-teal-dark">We Do It Right</p>
             <p className="mt-5 text-ink/85">From strategy to implementation, I’ve got the answer. I will take the time to understand your goals and to translate that into actionable steps.</p>
-            <p className="mt-4 text-ink/85">You can decide to do it yourself, so I will coach you and guide through the process.</p>
+            <p className="mt-4 text-ink/85">You can decide to do it yourself, and I will coach you and guide you through the process.</p>
             <p className="mt-4 text-ink/85">If this sounds like a good fit, contact me to start working together!</p>
             <Link href="/free-discovery-call" className="btn-primary mt-8">Free Discovery Call</Link>
           </div>

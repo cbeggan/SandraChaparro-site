@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="border-t border-white/10 py-5 text-center text-xs text-white/60">
-        ©2021 by Sandra Chaparro - Digital Strategy Consultant
+        ©{new Date().getFullYear()} Sandra Chaparro · Digital Strategy Consultant · Dubai, UAE
       </p>
     </footer>
   );

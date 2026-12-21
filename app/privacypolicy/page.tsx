@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
 
-const Mail = () => <a href={`mailto:${site.email}`} className="text-teal underline">{site.email}</a>;
+const Mail = () => <a href={`mailto:${site.email}`} className="text-teal-dark underline">{site.email}</a>;
 
 export default function Privacy() {
   return (

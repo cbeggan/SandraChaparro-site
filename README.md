@@ -25,8 +25,14 @@ Contact details, social links, WhatsApp and Calendly links all live in `lib/site
 | Contact form (home + Contact page) | Same form, sent by [Web3Forms](https://web3forms.com) (free, 250 messages/month). Set `NEXT_PUBLIC_WEB3FORMS_KEY` in Vercel. Without the key the form opens the visitor's email app instead. |
 | Wix Chat bubble | Floating WhatsApp button (same WhatsApp link as the "WhatsApp me" button) |
 | Instagram feed widget | Instagram link in the social icons |
-| Booking | Already Calendly on Wix; unchanged |
+| Booking | Calendly, now embedded on the Free Discovery Call page |
 | Shop / payments | None on the site |
+
+## Analytics
+
+Vercel Web Analytics and Speed Insights are installed. Turn them on once in Vercel (**Project > Analytics > Enable**, and **Speed Insights > Enable**). Custom events tracked: `Book call click`, `WhatsApp click`, `Contact form sent`, `Discovery call booked`.
+
+Also add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://www.sandrachaparro.com/sitemap.xml`.
 
 ## Run locally
 

@@ -15,7 +15,7 @@ export const site = {
     { name: "Facebook", href: "https://www.facebook.com/SandraChaparroDigital" },
     { name: "Instagram", href: "https://www.instagram.com/sandrachaparrodigital" },
     { name: "LinkedIn", href: "https://ae.linkedin.com/sandrachaparro" },
-    { name: "Twitter", href: "https://twitter.com/salichaparro" },
+    { name: "X", href: "https://x.com/salichaparro" },
   ],
 };
 

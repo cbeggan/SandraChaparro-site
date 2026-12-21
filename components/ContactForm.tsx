@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@vercel/analytics";
 import { site } from "@/lib/site";
 
 // Replaces the Wix contact form. Sends through Web3Forms (free, no server needed)
@@ -25,7 +26,7 @@ export default function ContactForm({ dark = false }: { dark?: boolean }) {
       const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
       const json = await res.json();
       setStatus(json.success ? "sent" : "error");
-      if (json.success) (e.target as HTMLFormElement).reset();
+      if (json.success) { (e.target as HTMLFormElement).reset(); track("Contact form sent"); }
     } catch {
       setStatus("error");
     }
