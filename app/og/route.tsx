@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   const key = (pageKeys.includes(searchParams.get("page") as PageKey) ? searchParams.get("page") : "home") as PageKey;
   const lang = searchParams.get("lang") === "es" ? "es" : "en";
   const p = pages[key][lang];
-  const photo = await readFile(path.join(process.cwd(), "public/images/sandra-portrait.jpg"));
+  const photo = await readFile(path.join(process.cwd(), "public/images/og-portrait.jpg"));
   const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
   const tagline = lang === "es" ? "Consultora de eCommerce y Marketing Digital · Dubái" : "Ecommerce & Digital Marketing Consultant · Dubai";
   const title = key === "home" ? (lang === "es" ? "¿Te cuesta vender tus productos online?" : "Are you struggling to sell your products online?") : p.title;

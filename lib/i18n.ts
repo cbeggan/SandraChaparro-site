@@ -24,7 +24,7 @@ export const PAGES = pageKeys.map((k) => pages[k].en.path);
 export function pageMeta(key: PageKey, lang: Lang): Metadata {
   const p = pages[key][lang];
   const url = (l: Lang) => pages[key][l].path;
-  const og = `/og?page=${key}&lang=${lang}`;
+  const og = `/og?page=${key}&lang=${lang}&v=2`;
   return {
     title: key === "home" || key === "about" || key === "contact" ? { absolute: p.title } : p.title,
     description: p.description,
